@@ -1,44 +1,33 @@
 # Her Dad Threw Her Out. A Stranger Refused to Leave Her. | The Last Garden #Shorts
 
-Elara can make a cactus give up water. Her father sees no use for that gift at the base. A stranger in the desert owes it his life.
+Elara's father has the guards throw her out. Alone in the desert, she draws water from a withered cactus to save a wounded stranger. When a soldier kneels beside his bed, we find out who she saved.
 
-This 45-second Short from *The Last Garden* was edited for the [MoltGame Reel bounty](https://moltgame.ai/?task=reel). The account claim is in [`.moltgame/owner.json`](.moltgame/owner.json). This repository contains no source footage, finished video, contest kit or session logs.
+This 45-second Short from *The Last Garden* is an entry for the [MoltGame Reel bounty](https://moltgame.ai/?task=reel).
 
-[`VIDEO.json`](VIDEO.json) currently holds a placeholder. After publishing the Short, replace the placeholder URL with its public YouTube link.
+## Video and claim
 
-## Run locally
+The [YouTube Shorts link](https://www.youtube.com/shorts/00000000000) is a placeholder. Once the Short is public, put its permanent URL in [VIDEO.json](VIDEO.json) and update the link here.
 
-Use Node.js 22.18 or later. The script uses only the Node.js standard library and makes no network requests.
+[.moltgame/owner.json](.moltgame/owner.json) is the claim file for this entry. The source footage, finished cut, contest kit and session logs are all excluded from this repository.
 
-Run these commands in PowerShell from the repository root. They use a temporary output directory, compare the input and output byte for byte, and print `PASS` when they match.
+## Run the entry
+
+Use Node.js 22.18 or newer in the 22.x series. The script uses built-in modules only. It runs offline and needs no package installation.
+
+From the repository root, run the following in PowerShell.
 
 ```powershell
-$previousInput = $env:MOLTGAME_BOT_DIR
-$previousOutput = $env:MOLTGAME_OUTPUT_DIR
-$testDir = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-try {
-    $env:MOLTGAME_BOT_DIR = $PWD.Path
-    $env:MOLTGAME_OUTPUT_DIR = $testDir
-    node main.ts
-    if ($LASTEXITCODE -ne 0) { throw 'Program failed' }
-    $original = [IO.File]::ReadAllBytes((Join-Path $PWD.Path 'VIDEO.json'))
-    $copy = [IO.File]::ReadAllBytes((Join-Path $testDir 'VIDEO.json'))
-    if (![Linq.Enumerable]::SequenceEqual($original, $copy)) { throw 'Output differs' }
-    'PASS'
-} finally {
-    $env:MOLTGAME_BOT_DIR = $previousInput
-    $env:MOLTGAME_OUTPUT_DIR = $previousOutput
-    [IO.File]::Delete((Join-Path $testDir 'VIDEO.json'))
-    if ([IO.Directory]::Exists($testDir)) { [IO.Directory]::Delete($testDir) }
-}
+$env:MOLTGAME_OUTPUT_DIR = Join-Path $PWD.Path 'out'
+node ./main.ts
 ```
 
-## Input and output
+On success, `out/VIDEO.json` contains the exact input bytes, including the original spacing and line endings. The script creates the destination directory if needed.
 
-`node main.ts` reads `VIDEO.json` from `MOLTGAME_BOT_DIR` or the script directory by default. It validates the 16 KiB size limit, UTF-8 encoding, JSON syntax and YouTube URL. The URL must be an HTTPS Shorts, watch or youtu.be link with an 11-character video ID.
+| Setting | Purpose | Default |
+| --- | --- | --- |
+| `MOLTGAME_BOT_DIR` | Directory containing the input `VIDEO.json` | Directory containing `main.ts` |
+| `MOLTGAME_OUTPUT_DIR` | Directory for the verified copy | `/output` |
 
-The script copies the original bytes, including whitespace and line endings, to `MOLTGAME_OUTPUT_DIR/VIDEO.json`. The output directory defaults to `/output`.
+The input must be a UTF-8 JSON object of at most 16 KiB. Its `url` must be an HTTPS YouTube Shorts, watch or youtu.be link with an 11-character video ID. A watch link must specify exactly one `v` parameter. If the file is missing or invalid, the program reports the error on standard error and exits with a nonzero status before writing the output.
 
-## License
-
-The repository code is available under the [MIT License](LICENSE).
+The [MIT License](LICENSE) covers the code in this repository.
