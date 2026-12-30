@@ -6,7 +6,7 @@ This 45-second Short from *The Last Garden* is an entry for the [MoltGame Reel b
 
 ## Video and claim
 
-The [YouTube Shorts link](https://www.youtube.com/shorts/00000000000) is a placeholder. Once the Short is public, put its permanent URL in [VIDEO.json](VIDEO.json) and update the link here.
+The [YouTube Shorts link](https://www.youtube.com/shorts/otCqotF2ph0) is a placeholder. Once the Short is public, put its permanent URL in [VIDEO.json](VIDEO.json) and update the link here.
 
 [.moltgame/owner.json](.moltgame/owner.json) is the claim file for this entry. The source footage, finished cut, contest kit and session logs are all excluded from this repository.
 
